@@ -1,0 +1,25 @@
+# Diretórios de build e de pacotes
+node_modules/
+dist/
+build/
+
+# Variáveis de ambiente
+.env
+
+# Arquivos e diretórios gerados pelo Playwright
+test-results/
+playwright-report/
+.cache/
+
+# Arquivos de log
+*.log
+
+# Arquivos de sistema operacional
+.DS_Store
+Thumbs.db
+
+# Configurações do editor de código (VS Code)
+.vscode/
+
+# Arquivos TypeScript
+*.tsbuildinfo
