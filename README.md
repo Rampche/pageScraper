@@ -56,15 +56,12 @@ test('Scrape YouTube video stats', async ({ page }) => {
 ## 🚀 Getting Started
 1. Clone this repository
 bash
-Copiar código
 git clone https://github.com/your-username/your-repo-name.git
 2. Install dependencies
 bash
-Copiar código
 npm install
 3. Run Playwright tests
 bash
-Copiar código
 npx playwright test
 
 ---
