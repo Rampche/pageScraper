@@ -4,7 +4,7 @@ import { YouTubeVideoPage } from '../pages/YoutubePage';
 test('Scraping de estatísticas de vídeo do YouTube', async ({ page }) => {
   const videoPage = new YouTubeVideoPage(page);
 
-  const url = 'https://www.youtube.com/watch?v=Yhv19le0sBw'; // exemplo
+  const url = 'https://www.youtube.com/watch?v=Yhv19le0sBw';
   await videoPage.goto(url);
 
   const stats = await videoPage.getVideoStats();
