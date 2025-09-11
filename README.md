@@ -1,43 +1,87 @@
-📊 YouTube Video Stats Scraper
-This is an automation project built with Playwright and TypeScript to collect and process video statistics from YouTube, such as title, view count, and likes.
+# YouTube Video Scraper (Playwright)
 
-The project is designed to be executed in a CI/CD pipeline, allowing for automated and recurring data collection.
+This project provides a **Playwright-based scraper** to extract video statistics (title, views, and likes) from YouTube video pages.  
+It is implemented in **TypeScript** and designed with clean abstractions using the **Page Object Model (POM)**.
 
-🚀 How to Use
-Prerequisites
-Make sure you have Node.js installed on your machine.
+---
 
-💻 Installation
-Clone this repository:
+## 📌 Features
+- Navigate to a YouTube video URL.
+- Extract:
+  - **Title**
+  - **Views (exact number)**
+  - **Likes**
+- Fallback handling for likes when YouTube hides the exact number.
+- Utility function for parsing numeric values from formatted text.
 
-Bash
+---
 
-git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-cd YOUR_REPOSITORY
-Install the project dependencies:
+## 🛠️ Tech Stack
+- [Playwright](https://playwright.dev/) (browser automation)
+- TypeScript
 
-Bash
+---
 
+## 📂 Project Structure
+src/
+├── pages/
+│ └── youtubeVideoPage.ts # Main page object for scraping video stats
+├── types/
+│ └── types.ts # Type definitions (e.g., VideoStats)
+└── services/
+└── ... # Future services can be added here
+
+---
+
+## 📖 Example Usage
+```ts
+import { test } from '@playwright/test';
+import { YouTubeVideoPage } from './pages/youtubeVideoPage';
+
+test('Scrape YouTube video stats', async ({ page }) => {
+  const ytPage = new YouTubeVideoPage(page);
+
+  await ytPage.goto('https://www.youtube.com/watch?v=YOUR_VIDEO_ID');
+
+  const stats = await ytPage.getVideoStats();
+
+  console.log(stats);
+  // Example output:
+  // { title: 'What is a vector database?', views: '14253', likes: '512' }
+});
+
+```
+---
+
+## 🚀 Getting Started
+1. Clone this repository
+bash
+Copiar código
+git clone https://github.com/your-username/your-repo-name.git
+2. Install dependencies
+bash
+Copiar código
 npm install
-Install the browsers required by Playwright:
-
-Bash
-
-npx playwright install
-▶️ Running the Script
-To run the automation locally, use the following command:
-
-Bash
-
+3. Run Playwright tests
+bash
+Copiar código
 npx playwright test
-The script will navigate to the configured video URL and print the statistics (title, views, and likes) to the console.
 
-⚙️ Project Structure
-src/pages/YouTubeVideoPage.ts: Contains the automation logic and element selectors for the YouTube page.
+---
 
-tests/youtube.spec.ts: The main test file that orchestrates the navigation and data collection.
+## ⚠️ Notes
+YouTube may change its HTML structure at any time, which can break selectors.
 
-playwright.config.ts: The Playwright configuration file.
+Views and likes are extracted as exact numbers (removing "K", "M", etc.).
+
+If likes are hidden, the scraper attempts to read them from aria-label.
+
+---
+
+## 📄 License
+This project is licensed under the MIT License.
+
+---
 
 💡 Next Steps (in development)
 This project is planned to be expanded with the following features:
