@@ -1,7 +1,6 @@
 import { Page, Locator } from '@playwright/test';
 import { VideoStats } from '../types/types';
 
-
 function cleanAndParseNumber(text: string): number {
   const cleanedText = text.replace(/[^\d]/g, '');
   return parseInt(cleanedText, 10);
@@ -52,8 +51,9 @@ export class YouTubeVideoPage {
     const viewsText = await this.views.innerText();
 
     const views = cleanAndParseNumber(viewsText);
-    
+
     let likes: number | string = 'N/A';
+
     if (await this.likesText.count()) {
       const likesRawText = await this.likesText.first().innerText();
       likes = cleanAndParseNumber(likesRawText);

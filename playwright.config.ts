@@ -2,7 +2,7 @@ import { defineConfig } from 'playwright/test';
 
 export default defineConfig({
   use: {
-    headless: false,
+    headless: true,
     viewport: { width: 1280, height: 720 },
   },
   testDir: 'src/tests',
